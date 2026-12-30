@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You 2026 — Kripa</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #2a1b4e, #120d24 70%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 28px 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .screen { display: none; animation: fadeIn 0.4s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 { font-size: 1.7rem; margin-bottom: 10px; color: #ffd6ea; }
+    p.sub { color: #e6dcf5; font-size: 0.98rem; margin-bottom: 18px; line-height: 1.5; }
+    .letter {
+      text-align: left;
+      max-height: 55vh;
+      overflow-y: auto;
+      white-space: pre-line;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 16px;
+      border-radius: 16px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #fff7fb;
+    }
+    .balloons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    .balloon {
+      width: 54px;
+      height: 68px;
+      border-radius: 50% 50% 45% 45%;
+      background: linear-gradient(135deg, #ff85b3, #b57cff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.25s;
+    }
+    .balloon.popped { opacity: 0.25; transform: scale(0.85); }
+    .controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #ff7eb6;
+      color: #190d24;
+    }
+    button.secondary {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+    .dots {
+      display: flex;
+      gap: 7px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .dot.active { background: #ff9ec9; transform: scale(1.2); }
+    canvas#fw {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fw"></canvas>
+  <div class="card">
+    <div class="screen active" id="s0">
+      <h1>For Kripa ✨</h1>
+      <p class="sub">Last day of December 2026 — a little thank you for everything.</p>
+      <button onclick="go(1)">Open Surprise</button>
+    </div>
+
+    <div class="screen" id="s1">
+      <h1>Pop K-R-I-P-A 🎈</h1>
+      <p class="sub">Tap each letter balloon to reveal your thank-you screens.</p>
+      <div class="balloons" id="balloonBox"></div>
+      <p id="popStatus" class="sub">0 / 5 popped</p>
+    </div>
+
+    <div class="screen" id="s2">
+      <h1>My Letter For You ❤️</h1>
+      <div class="letter">Kal hum bola tha na, "Thank you" uska reason bahut kuch hai, bahut saare reasons hain uss thank you ke. Shayad ek thank you mein woh saari feelings explain bhi nahi kar sakta jo mere dil mein hain. 🥹❤️
+
+Aaj iss saal ka aakhri din hai, aur main iss saal ko sirf memories ke saath nahi, balki tumhare liye dher saare thank you ke saath end karna chahta hoon.
+
+Thank you, Kripa, for always being a part of my life. ❤️
+
+Thank you for giving me so much love, more than I could ever express. 🫶🏻
+
+Thank you for making even the simplest days feel special and memorable. ✨
+
+Thank you for making every single day shine like a little miracle. 🌷
+
+Thank you for every smile, every laugh and every little moment that unknowingly became a beautiful memory. 🥹
+
+Thank you for listening to my endless talks, even when I don't make any sense. 😭❤️
+
+Thank you for understanding my silence when I don't know how to express what's going on in my mind.
+
+Thank you for those random conversations that somehow become the best part of my day. 💗
+
+Thank you for every little effort you make, even the ones you think I don't notice. I notice them, and they mean a lot to me. 🫂
+
+Thank you for making me feel valued, appreciated and loved.
+
+Thank you for being patient with me, for understanding me and for accepting my imperfect side. ❤️
+
+Thank you for all those silly fights, cute arguments, random teasing and the sweetest little moments. 😂💞
+
+Thank you for every good morning, every good night and every little message that makes my day better. 🌙
+
+Thank you for being my favourite notification. 📩💗
+
+Thank you for making ordinary moments feel extraordinary.
+
+Thank you for giving me reasons to smile even on days when nothing seems right.
+
+Thank you for all the memories we created, the memories we are still creating and the beautiful moments waiting for us. 🥺✨
+
+Thank you for being someone with whom I can share my happiness, my thoughts, my dreams and even my smallest achievements.
+
+Thank you for bringing so much happiness into my life without even realising how much you mean to me.
+
+Thank you for being YOU. Not because you have to do something special, not because you have to be perfect, but simply because you are you. ❤️
+
+And lastly...
+
+Thank you, Kripa, for making 2026 a year I will always remember. Maybe this year had its ups and downs, but having you as a part of it made so many moments worth remembering.
+
+I don't know what every day of the coming year will bring, but I genuinely hope we keep creating beautiful memories, keep understanding each other, keep growing together and keep finding happiness in the smallest things. 🧿💗
+
+Aur haan, agar maine iss saal kabhi tumhe unknowingly hurt kiya ho, ya kabhi meri kisi baat se tumhara dil dukha ho, toh I'm genuinely sorry. I never want my words to become a reason for your sadness.
+
+One last thank you for this year, and a million more for every year ahead. 🥹❤️
+
+Happy last day of 2026, Kripa. Thank you for being one of the most beautiful parts of my year. I hope the coming year brings you endless happiness, beautiful surprises and everything your heart wishes for.
+
+You made this year memorable in ways words will never be enough to explain. I LOVE YOU SO MUCH. ❤️🫂♾️</div>
+    </div>
+
+    <div class="screen" id="s3">
+      <h1>Happy 2027 Ahead 🎆</h1>
+      <p class="sub">Thank you for being my favorite part of 2026, Kripa.</p>
+      <button onclick="burst()">Launch Fireworks</button>
+    </div>
+
+    <div class="controls">
+      <button class="secondary" onclick="prev()">Back</button>
+      <button class="secondary" id="musicBtn" onclick="toggleMusic()">Play Music</button>
+      <button onclick="next()">Next</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <audio id="bgMusic" src="./until%20I%20found%20you.mp3" loop preload="auto"></audio>
+
+  <script>
+    const total = 4;
+    let idx = 0;
+    const screens = [...document.querySelectorAll('.screen')];
+    const dotsEl = document.getElementById('dots');
+    for (let i = 0; i < total; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      dotsEl.appendChild(d);
+    }
+    function go(n) {
+      idx = (n + total) % total;
+      screens.forEach((s, i) => s.classList.toggle('active', i === idx));
+      [...dotsEl.children].forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    function next() { go(idx + 1); }
+    function prev() { go(idx - 1); }
+
+    const letters = ['K', 'R', 'I', 'P', 'A'];
+    let popped = 0;
+    const box = document.getElementById('balloonBox');
+    letters.forEach((ch) => {
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      b.textContent = ch;
+      b.onclick = () => {
+        if (b.classList.contains('popped')) return;
+        b.classList.add('popped');
+        popped++;
+        document.getElementById('popStatus').textContent = `${popped} / 5 popped`;
+        burst();
+        if (popped === 5) setTimeout(() => go(2), 500);
+      };
+      box.appendChild(b);
+    });
+
+    const audio = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    function toggleMusic() {
+      if (audio.paused) {
+        audio.play().then(() => { musicBtn.textContent = 'Pause Music'; }).catch(() => {});
+      } else {
+        audio.pause();
+        musicBtn.textContent = 'Play Music';
+      }
+    }
+
+    const canvas = document.getElementById('fw');
+    const ctx = canvas.getContext('2d');
+    let parts = [];
+    function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    addEventListener('resize', resize); resize();
+    function burst() {
+      const cx = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+      const cy = Math.random() * canvas.height * 0.45 + 60;
+      const colors = ['#ff85b3', '#ffd166', '#9bf6ff', '#caffbf', '#bdb2ff'];
+      for (let i = 0; i < 45; i++) {
+        const a = (Math.PI * 2 * i) / 45;
+        const sp = Math.random() * 4 + 1.5;
+        parts.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 60, c: colors[i % colors.length] });
+      }
+    }
+    (function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      parts = parts.filter((p) => p.life > 0);
+      for (const p of parts) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life--;
+        ctx.fillStyle = p.c;
+        ctx.globalAlpha = Math.max(0, p.life / 60);
+        ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
